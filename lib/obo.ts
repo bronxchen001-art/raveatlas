@@ -58,7 +58,7 @@ function normalize(row: Fields, q: Query, venue: Point, nights: number): Hotel |
   const room = label(offer.room)
   const board = label(offer.board ?? row.board)
   return {
-    id, name, km, total, nightly: Math.round(total * 100 / nights) / 100,
+    id, name, km, total, lat, lng, source:'OBO', rating:finite(row.guest_rating)&&row.guest_rating>0&&row.guest_rating<=10?row.guest_rating:undefined, nightly: Math.round(total * 100 / nights) / 100,
     stars: finite(stars) && stars >= 0 && stars <= 5 ? stars : 0,
     image: sourceUrl(row.photo_url ?? info.hero_image, "/media/"),
     url: sourceUrl(row.booking_url, "/hotel/", q),

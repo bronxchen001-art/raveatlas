@@ -1,0 +1,125 @@
+[
+  {
+    "id": "savaya-nye",
+    "name": "Savaya Bali NYE",
+    "city": "巴厘岛",
+    "region": "印度尼西亚",
+    "venue": "Savaya Bali",
+    "lat": -8.8464,
+    "lng": 115.1406,
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "genres": [
+      "House",
+      "Techno"
+    ],
+    "source": "https://www.savaya.com/new/savaya-bali-december-2026-camelphat-vintage-culture-nye-week-with-carl-cox",
+    "sourceName": "Savaya Bali 官网",
+    "note": "乌鲁瓦图海崖上的跨年夜专场。Carl Cox 和 Nic Fanciulli 联手打碟，演出从晚上 9 点持续至元旦日出。",
+    "lineup": [
+      "Carl Cox B2B Nic Fanciulli",
+      "Prospa"
+    ]
+  },
+  {
+    "id": "nye-bkk",
+    "name": "NYE BKK Countdown",
+    "city": "曼谷",
+    "region": "泰国",
+    "venue": "Cloud 11",
+    "lat": 13.68357,
+    "lng": 100.60855,
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "genres": [
+      "Big Beat",
+      "House"
+    ],
+    "source": "https://mixmag.asia/read/bangkok-new-years-eve-countdown-with-fatboy-slim-collective-minds-asia-events",
+    "sourceName": "Mixmag Asia",
+    "note": "Fatboy Slim 领衔的跨年派对，两座舞台设在曼谷素坤逸路的 Cloud 11。",
+    "lineup": [
+      "Fatboy Slim",
+      "Aidaho",
+      "Andreas Vural",
+      "Claudine Craig",
+      "Margáchi",
+      "Sarayu",
+      "Scott Costello",
+      "Wildealer"
+    ]
+  },
+  {
+    "id": "sentosa-bubbles",
+    "name": "Bubbles & Beyond",
+    "city": "新加坡",
+    "region": "新加坡",
+    "venue": "+Twelve · Palawan Beach",
+    "lat": 1.2496455,
+    "lng": 103.8212208,
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "genres": [
+      "DJ Set"
+    ],
+    "source": "https://www.sentosa.com.sg/en/things-to-do/events/plus-twelve-new-years-eve-party",
+    "sourceName": "圣淘沙官网",
+    "note": "圣淘沙巴拉湾海滩的跨年泡沫派对。五组 DJ 从傍晚 6 点接力至元旦凌晨 2 点。",
+    "lineup": [
+      "Lefttool",
+      "Soundalike",
+      "Kidd Royale",
+      "Taz Angullia",
+      "Che Molly"
+    ]
+  },
+  {
+    "id": "kontur",
+    "name": "KONTUR Festival",
+    "city": "帕岸岛",
+    "region": "泰国",
+    "venue": "Retro Mountain · Merkaba Sunset Beach Club",
+    "lat": 9.7219,
+    "lng": 100.0381,
+    "start": "2027-01-14",
+    "end": "2027-01-15",
+    "genres": [
+      "Techno",
+      "Ambient"
+    ],
+    "source": "https://konturfestival.com/",
+    "sourceName": "KONTUR 官网",
+    "note": "首日在山林中的 Retro Mountain 演出，次日移至海边的 Merkaba Sunset Beach Club。酒店距离按首日场地计算。",
+    "lineup": [
+      "SHAO",
+      "Montonn Jira (Live)",
+      "Sampol",
+      "Geju",
+      "Ivan Logos",
+      "Sofia Rodina",
+      "Dawn Razor",
+      "Symbol (Live)",
+      "Vlas Leskin",
+      "Denis Kostitsyn",
+      "Sexstasy",
+      "Amal",
+      "Max Nazek (Live)",
+      "Tikhonov",
+      "Artm B",
+      "MVXOOD",
+      "Akhsel",
+      "Stü",
+      "Angelina",
+      "Balinsky",
+      "Biliguudei",
+      "Julia Karma",
+      "Kirill Shapovalov",
+      "Kortez",
+      "Maksimovna",
+      "Roma Ptashenko",
+      "Shulya",
+      "Ultra G(((O)))ng",
+      "Zságer Balázs"
+    ]
+  }
+]

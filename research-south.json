@@ -9,7 +9,11 @@
     "lng": 100.57361,
     "start": "2026-12-30",
     "end": "2026-12-31",
-    "genres": ["Progressive House", "Psytrance", "Big Room"],
+    "genres": [
+      "Progressive House",
+      "Psytrance",
+      "Big Room"
+    ],
     "source": "https://www.voidclubbkk.com/blogs/what-is-void-fest-countdown-bangkok",
     "sourceName": "VOID Club Bangkok 官网",
     "note": "曼谷 RCA 街区的两晚露天跨年演出，舞台就在 VOID Club 门前。"
@@ -24,7 +28,11 @@
     "lng": 103.9706,
     "start": "2026-12-31",
     "end": "2027-01-01",
-    "genres": ["House", "Techno", "Indie Dance"],
+    "genres": [
+      "House",
+      "Techno",
+      "Indie Dance"
+    ],
     "source": "https://www.ticketmelon.com/tides/tidesfestival",
     "sourceName": "Ticketmelon 官方票务",
     "note": "海滩和露天双舞台，12 月 31 日和 1 月 1 日晚开演，末场持续至 1 月 2 日早上 8 点。"
@@ -34,12 +42,15 @@
     "name": "Zamna Goa",
     "city": "果阿",
     "region": "印度",
-    "venue": "Vagator Beach",
-    "lat": 15.6025,
-    "lng": 73.73361,
+    "venue": "Gate No. 3 · Vagator",
+    "lat": 15.59521,
+    "lng": 73.73634,
     "start": "2027-01-02",
     "end": "2027-01-03",
-    "genres": ["House", "Melodic Techno"],
+    "genres": [
+      "House",
+      "Melodic Techno"
+    ],
     "source": "https://www.zamnafestival.com/events/zamna-goa-2027",
     "sourceName": "Zamna 官网",
     "note": "Zamna 首度来到印度果阿。1 月 2 日及 3 日各有一场，官网标注活动于 4 日结束。"
@@ -54,7 +65,10 @@
     "lng": 98.28158,
     "start": "2027-01-29",
     "end": "2027-01-30",
-    "genres": ["House", "Melodic Techno"],
+    "genres": [
+      "House",
+      "Melodic Techno"
+    ],
     "source": "https://www.zamnafestival.com/events/zamna-phuket",
     "sourceName": "Zamna 官网",
     "note": "实际场地位于普吉岛以北的攀牙府 Khok Kloi，选酒店时请留意跨桥通勤时间。"
@@ -69,7 +83,11 @@
     "lng": 101.78282,
     "start": "2027-01-30",
     "end": "2027-01-30",
-    "genres": ["Trance", "Techno", "Hardstyle"],
+    "genres": [
+      "Trance",
+      "Techno",
+      "Hardstyle"
+    ],
     "source": "https://www.ticketmelon.com/evolutionasia/blak2027",
     "sourceName": "Ticketmelon 官方票务",
     "note": "多舞台户外电音节在云顶高原阿娃娜度假村举办。山路弯多，订房前建议核对实际路程。"
@@ -84,7 +102,9 @@
     "lng": 100.571,
     "start": "2027-04-10",
     "end": "2027-04-13",
-    "genres": ["EDM"],
+    "genres": [
+      "EDM"
+    ],
     "source": "https://www.siamsongkran.info/",
     "sourceName": "SIAM Songkran 官网",
     "note": "连续四天的曼谷泼水电音节，2027 年主题为 Luminara，场地位于拉玛九路 RCA 街区。"
@@ -99,7 +119,10 @@
     "lng": 115.168,
     "start": "2027-04-16",
     "end": "2027-04-16",
-    "genres": ["House", "Tech House"],
+    "genres": [
+      "House",
+      "Tech House"
+    ],
     "source": "https://register.dayzerofestival.com/bali",
     "sourceName": "Day Zero 官网",
     "note": "4 月 16 日主场设在神鹰广场文化公园，三个舞台从日落持续至日出。4 月 13 至 18 日另有全岛系列活动。"
@@ -114,7 +137,10 @@
     "lng": 115.1406,
     "start": "2027-07-03",
     "end": "2027-07-04",
-    "genres": ["House", "Techno"],
+    "genres": [
+      "House",
+      "Techno"
+    ],
     "source": "https://www.savaya.com/new/elrow-returns-to-savaya-bali-for-two-weekends-in-july-2027",
     "sourceName": "Savaya Bali 官网",
     "note": "乌鲁瓦图海崖上的主题派对。此处为首周末场次，7 月 10 日和 11 日另有第二周末场次。"
@@ -129,7 +155,11 @@
     "lng": 101.0184,
     "start": "2027-12-10",
     "end": "2027-12-12",
-    "genres": ["EDM", "House", "Techno"],
+    "genres": [
+      "EDM",
+      "House",
+      "Techno"
+    ],
     "source": "https://www.tomorrowland.com/article/tomorrowland-thailand-2027-announcement/",
     "sourceName": "Tomorrowland 官网",
     "note": "泰国站重返春武里府的 Wisdom Valley。会场在芭堤雅市区以东，住在海边可提前查好往返接驳。"
@@ -144,7 +174,11 @@
     "lng": 98.31306,
     "start": "2027-12-17",
     "end": "2027-12-19",
-    "genres": ["EDM", "House", "Techno"],
+    "genres": [
+      "EDM",
+      "House",
+      "Techno"
+    ],
     "source": "https://thailand.edc.com/en/?noredirect=1",
     "sourceName": "EDC Thailand 官网",
     "note": "普吉岛邦涛海滩一带的三日电子嘉年华，设有多座舞台、游乐设施和艺术装置。"

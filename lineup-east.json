@@ -1,0 +1,38 @@
+{
+  "storm-shenzhen": {
+    "artists": ["Armin van Buuren", "Hardwell", "Project One", "Dimitri Vegas", "KSHMR", "Mesto", "Mike Williams B2B Brooks", "MitiS B2B Trivecta", "Nifra", "Hybrid Minds", "JOYRYDE B2B Blanke"],
+    "source": "https://www.klook.com/zh-CN/activity/213695-2026-kouweiwang-storm-electronic-music-festival-shenzhen/"
+  },
+  "edc-guangzhou": {
+    "artists": ["Alan Walker", "Nicky Romero", "BTSM", "Sullivan King", "Costa", "Estiva", "Jackie (IT)", "Jetegg", "Le Twins", "Lucas & Steve", "Pei", "Sesco"],
+    "source": "https://www.sina.cn/news/detail/5372118703278149.html"
+  },
+  "superparty-hainan": {
+    "artists": ["AKINA", "BETO", "DJSU", "FlapJack", "TOX"],
+    "source": "https://news.hainan.net/wenti/wentiliebiao/2026/12/14/4809444.shtml"
+  },
+  "psychedelic-taipei": {
+    "artists": ["Asura", "Duckie", "N.Føx", "G aka 芨", "Mouse", "Psyfrog", "Soniya", "Spike", "Yoda", "Zily", "Fevermax", "Joker", "Mishka", "Will"],
+    "source": "https://moonfairyproject.kktix.cc/events/psychedelic-nye-2026-27?locale=zh-TW"
+  },
+  "electric-bloom": {
+    "artists": ["Porter Robinson (DJ Set)", "MORTEN", "Ummet Ozcan", "Dannic B2B Dyro", "Tye Turner", "Star Seed B2B Spect", "Moxide"],
+    "source": "https://www.klook.com/event-detail/102001294-electricbloomfestival/"
+  },
+  "miracle-taiwan": {
+    "artists": ["Dark Elf", "Jangaramongara", "Katak", "Radzy", "N.Føx", "Cybee", "Inkahnate", "Siona", "Camelion", "Psyfrog", "Asura", "Barfly", "Dark Yoyo", "Duckie", "Hashirama", "Jemmy", "Junaid", "Koala", "Mooks", "Mouse", "Morpheus", "Mishka", "Rooted Vek", "Soniya", "Spike", "Suma", "Yoda", "Zily", "Cosmic Caz", "MM Minimano", "Gagi", "@L", "Black", "Disko Squeaker", "ELC", "Fion", "Fevermax", "Guan Zhi", "Jamie Q", "Joker", "Psysmile", "Rainbowchild", "Yuan", "Zora Hung"],
+    "source": "https://moonfairyproject.kktix.cc/events/miracle2027"
+  },
+  "rainbow-disco-club": {
+    "artists": ["Jeff Mills", "Ben UFO", "Carl Craig", "Antal", "Chaos In The CBD", "Craig Richards", "Danilo Plessow (MCDE)", "Dea (live)", "DJ Masda", "DJ Nobu", "Foodman (live)", "Jyoty", "Kenji Takimi", "Kikiorix", "Kugel", "Mad Professor (live)", "NTsKi", "Ogazón", "Palms Trax", "Sofia Kourtesis", "Timothy Really Lab. (A Tribute to Sisi)", "Xiaolin (live)"],
+    "source": "https://rainbowdiscoclub.com/en/"
+  },
+  "waterbomb-seoul": {
+    "artists": [],
+    "source": "https://www.waterbombfestival.com/2027-lineup"
+  },
+  "ultra-japan": {
+    "artists": [],
+    "source": "https://ultrajapan.com/ja/lineup"
+  }
+}

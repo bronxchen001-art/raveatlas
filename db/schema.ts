@@ -13,3 +13,8 @@ export const samples = sqliteTable('samples', {
   id:text().primaryKey(), watchId:text().notNull(), at:text().notNull(),
   nightly:real().notNull(), total:real().notNull(), hotel:text().notNull(),
 }, table=>[index("by_watch").on(table.watchId,table.at)]);
+export const quotes = sqliteTable("market",{
+ id:text().primaryKey(), key:text().notNull(), event:text().notNull(), at:text().notNull(),
+ min:real().notNull(), median:real().notNull(), count:integer().notNull(),
+ partial:integer().notNull(), channels:text().notNull()
+},table=>[index("market_by_date").on(table.key,table.at)])

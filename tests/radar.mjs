@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {parseQuery,shift,today,match,nights,hit} from '../lib/radar.ts'
+import {parseQuery,shift,today,match,nights,hit,variation} from '../lib/radar.ts'
 import {fetchRates} from '../lib/obo.ts'
 const q={event:'case',checkIn:shift(today(),3),checkOut:shift(today(),5),adults:2,radius:5,refundable:false}
 const venue={lat:22.70,lng:113.77}
@@ -36,4 +36,16 @@ test('lowest valid price and per hotel alerts',async()=>{
  assert.equal(hit({...watch,error:'failed'}),false)
  assert.equal(hit({...watch,target:240}),false)
  assert.equal(hit({...watch,at:'2020-01-01T00:00:00Z'}),false)
+})
+test('rating filters preserve existing watch keys and reject invalid scores',()=>{
+ assert.equal(JSON.stringify(parseQuery({...q,score:0})),JSON.stringify(q))
+ assert.equal(parseQuery({...q,score:8}).score,8)
+ assert.throws(()=>parseQuery({...q,score:11}))
+})
+test('price changes use only current, successful samples for future stays',()=>{
+ const history=[{at:new Date(Date.now()-3600000).toISOString(),nightly:200},{at,nightly:180}]
+ const watch={q,at,current:history[1],history}
+ assert.equal(variation(watch),-10)
+ for (const change of [{current:null},{history:history.slice(1)},{error:'no data'},{at:history[0].at},{q:{...q,checkIn:today()}}])
+  assert.equal(variation({...watch,...change}),null)
 })

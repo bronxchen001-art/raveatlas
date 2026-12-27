@@ -2,6 +2,20 @@
 
 面向个人的中文亚洲电音节地图、行程和酒店追价工具。用 Vinext、Cloudflare Worker 和 D1 构建。本项目按单人私有环境设计，同一站点的所有访问者共用收藏和追价数据。请保持仅本人访问。多人使用需要独立鉴权、用户隔离和刷新授权。
 
+## 本机快速启动
+
+使用 Node.js 24 和 npm，在仓库根目录执行以下命令。
+
+```sh
+npm ci
+npm run build:local
+npm run start:local
+```
+
+访问 [本机网页](http://127.0.0.1:5217/)。macOS 也可以在构建后双击 `out/RaveAtlas/启动电音节网页.command`。需要复制给自己的其他 Mac 时，保留整个 `out/RaveAtlas` 文件夹。测试命令为 `npm test`。
+
+本机版自动初始化或升级 SQLite 数据库，位置为 `~/Library/Application Support/RaveAtlas/prices.sqlite`。它和云端数据相互独立。追价、收藏和账户密钥均不随仓库分发。默认按需查价，自动更新价格需要另行配置[获授权的报价源](FEED.md)。本机后台检查需要电脑保持唤醒、服务持续运行。
+
 ## 活动和地图
 
 活动资料见 research-east.json、research-south.json、extra-events.json、extra-south.json，部分阵容见 lineup-east.json 和 lineup-south.json。日期使用演出当地日历，结束日期为最后一次开演日。场馆、开演日和阵容由人工核对，主办方改期后要复核位置与住宿日期。新城市也要检查 lib/radar.ts 的时区映射。亚洲底图使用 Natural Earth 和 NASA Black Marble，酒店地图使用 OpenStreetMap。图片资料见 ARTWORK.md 和 public/images/credits.json。
@@ -14,7 +28,7 @@
 - 免费取消截止按活动当地时间输入。截止前 24 小时内首次检查生成站内提醒，已读和外部回执独立。用户可下载带时区换算的日历文件，导入后由日历客户端控制提醒。不会预订或退订。达到取消时限或入住日后停止追价，入住当天仍可提醒尚未到期的取消期限。
 - 若有允许定期查询和保存历史的供应商，可按 [接口说明](FEED.md) 配置。只有匹配该源的追价可自动采样。未配置时，刷新只检查期限和已有提醒，不会伪造价格变化。
 
-## 开发和测试
+## 云端版开发和测试
 
 使用 Node.js 24 和 npm。执行 npm ci 和 npm run build。按编号顺序对本机预览数据库执行 drizzle 中尚未应用的 SQL，每份一次。示例命令如下，后续替换 SQL 文件名。
 

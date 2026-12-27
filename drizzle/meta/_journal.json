@@ -15,6 +15,13 @@
       "when": 1798306585564,
       "tag": "0001_serious_charles_xavier",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798341459879,
+      "tag": "0002_bitter_archangel",
+      "breakpoints": true
     }
   ]
 }

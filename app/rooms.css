@@ -1,0 +1,36 @@
+.hotel:has(> .obo-rooms) {flex-wrap:wrap;row-gap:12px}
+.obo-rooms {grid-column:1/-1;flex:0 0 100%;min-width:0;font-size:.86rem;line-height:1.55;color:#b8cbe0}
+.obo-rooms button,.obo-rooms a {font-size:.86rem;color:var(--neon);font-weight:600;gap:6px;min-height:32px}
+.obo-rooms .obo-trigger {padding:0 10px;border:1px solid #275062;border-radius:9px;background:#4ecfff0b}
+.obo-rooms .obo-trigger[aria-expanded="true"] svg:last-child {transform:rotate(180deg)}
+.obo-rooms .obo-trigger:hover,.obo-rooms .obo-amount button:hover {background:#50ebff20}
+.obo-panel {padding:12px 15px;margin-top:8px;background:#081421;border:1px solid #294057;border-radius:12px;overflow-wrap:anywhere}
+.obo-head {display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:.8rem}
+.obo-head b,.obo-identity b {color:#eff7ff}
+.obo-head span {margin-left:auto;color:#9db7cf}
+.obo-status,.obo-warning {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.obo-warning {color:#f4ca80}
+.obo-item {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px 16px;padding:13px 0 6px;border-top:1px solid #24364b;margin-top:9px;font-size:.82rem}
+.obo-identity b {font-size:.9rem}
+.obo-identity div:first-child {margin-bottom:3px}
+.obo-identity details {color:#9cb3cd;margin-top:5px}
+.obo-identity summary {cursor:pointer}
+.obo-identity p {margin-top:4px;line-height:1.45}
+.obo-amount {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.obo-amount b {color:white;font-size:1.02rem}
+.obo-amount button {border-radius:8px;margin-top:6px;padding:0 10px;border:1px solid #366474}
+.obo-terms {grid-column:1/-1;padding:11px 12px;border-radius:9px;background:#10303a;color:#e0f7ff;font-size:.83rem}
+.obo-terms strong,.obo-terms a {display:flex;align-items:center;gap:5px;width:fit-content;color:#79eeea}
+.obo-terms strong {margin-bottom:5px}
+.obo-terms p,.obo-foot {font-size:.78rem;color:#a8bdd3}
+.obo-terms p {margin-top:5px}
+.obo-terms a {margin-top:6px;text-decoration:underline;text-underline-offset:3px}
+.obo-more {display:flex;width:100%;margin:5px auto 0}
+.obo-foot {margin-top:8px;line-height:1.55}
+@media(max-width:600px) {
+  .obo-panel {padding:11px}
+  .obo-head span {margin:0;width:100%}
+  .obo-item {grid-template-columns:1fr;gap:7px}
+  .obo-amount {display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap;text-align:left}
+  .obo-amount button {margin-top:0;min-height:36px}
+}

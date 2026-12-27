@@ -7,13 +7,13 @@ const fields = (v: unknown): Fields =>
   v && typeof v === "object" && !Array.isArray(v) ? v as Fields : {}
 const label = (v: unknown) => typeof v === "string" ? v.trim() : ""
 const finite = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v)
-const plans = new Map([
+export const plans = new Map([
   ["room_only", "不含餐"], ["breakfast", "含早餐"], ["half_board", "含两餐"],
   ["full_board", "含三餐"], ["all_inclusive", "全包"],
 ])
 
 // Keep the provider's complete signed URL, but only allow its own HTTPS pages.
-function sourceUrl(value: unknown, prefix: string, q?: Query) {
+export function sourceUrl(value: unknown, prefix: string, q?: Query) {
   if (typeof value !== "string") return ""
   try {
     const u = new URL(value)
@@ -21,7 +21,7 @@ function sourceUrl(value: unknown, prefix: string, q?: Query) {
     if (q) {
       const expected = { check_in: q.checkIn, check_out: q.checkOut, adults: String(q.adults), rooms: "1", children: "0", cur: "CNY" }
       for (const [k, v] of Object.entries(expected)) {
-        if (u.searchParams.has(k) && u.searchParams.get(k) !== v) return ""
+        if (u.searchParams.getAll(k).length !== 1 || u.searchParams.get(k) !== v) return ""
       }
     }
     return value
@@ -62,27 +62,23 @@ function normalize(row: Fields, q: Query, venue: Point, nights: number): Hotel |
     stars: finite(stars) && stars >= 0 && stars <= 5 ? stars : 0,
     image: sourceUrl(row.photo_url ?? info.hero_image, "/media/"),
     url: sourceUrl(row.booking_url, "/hotel/", q),
-    refund, included,
+    refund: refund === false ? false : null, included,
     room: /^(Live room options available on the hotel page|unknown|See room types)$/i.test(room) ? "" : room,
     board: plans.get(label(offer.meal_plan)) ?? (/^(See room types|unknown)$/i.test(board) ? "" : board),
   }
 }
 
-async function search(q: Query, venue: Point): Promise<Fields> {
+export async function oboRequest(name: "search_hotels" | "get_hotel_offers" | "get_offer_policies", args: Fields): Promise<Fields> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 23000)
   let response: Response, body: unknown
   try {
     response = await fetch(origin + "/mcp", {
-      method: "POST", signal: controller.signal,
+      method: "POST", signal: controller.signal, redirect: "manual",
       headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
       body: JSON.stringify({
         jsonrpc: "2.0", id: 1, method: "tools/call",
-        params: { name: "search_hotels", arguments: {
-          latitude: venue.lat, longitude: venue.lng, max_distance_km: q.radius,
-          check_in: q.checkIn, check_out: q.checkOut, adults: q.adults, children: 0, rooms: 1,
-          currency: "CNY", sort: "distance", limit: 30, refundable_only: q.refundable,
-        } },
+        params: { name, arguments: args },
       }),
     })
     if (response.ok) body = await response.json()
@@ -91,10 +87,18 @@ async function search(q: Query, venue: Point): Promise<Fields> {
   } finally {
     clearTimeout(timer)
   }
-  if (response.status === 429) throw Error("查询过于频繁，请稍后重试")
+  if (response.status === 429) {
+    const seconds = Number(response.headers.get("Retry-After"))
+    throw Error(seconds > 0 ? "查询过于频繁，请在 " + seconds + " 秒后重试" : "查询过于频繁，请稍后重试")
+  }
   if (!response.ok) throw Error("酒店报价服务暂不可用，请稍后重试")
   const rpc = fields(body), result = fields(rpc.result)
-  if (rpc.error || result.isError) throw Error("酒店平台未能完成查询，请检查日期或稍后再试")
+  if (rpc.error || result.isError) {
+    const error = JSON.stringify(rpc)
+    if (error.includes("OFFER_EXPIRED")) throw Error("房型报价已过期，请重新查看房型")
+    if (error.includes("RATE_LIMITED")) throw Error("查询过于频繁，请稍后重试")
+    throw Error("酒店平台未能完成查询，请检查日期或稍后再试")
+  }
   if (result.structuredContent) return fields(result.structuredContent)
   if (Array.isArray(result.content)) {
     try { return fields(JSON.parse(label(fields(result.content[0]).text))) } catch { /* invalid response */ }
@@ -103,7 +107,11 @@ async function search(q: Query, venue: Point): Promise<Fields> {
 }
 
 export async function fetchRates(q: Query, venue: Point): Promise<Quote> {
-  const data = await search(q, venue)
+  const data = await oboRequest("search_hotels", {
+    latitude: venue.lat, longitude: venue.lng, max_distance_km: q.radius,
+    check_in: q.checkIn, check_out: q.checkOut, adults: q.adults, children: 0, rooms: 1,
+    currency: "CNY", sort: "distance", limit: 30, refundable_only: q.refundable,
+  })
   if (data.status === "inventory_unavailable") {
     throw Object.assign(Error("此地房价暂仅支持在酒店平台查看"), { link: sourceUrl(data.handover_url, "/search", q) })
   }
@@ -114,7 +122,8 @@ export async function fetchRates(q: Query, venue: Point): Promise<Quote> {
     (data.stay && !datesOk(fields(data.stay))) || occupancy.rooms !== 1 || occupancy.adults !== q.adults ||
     occupancy.children !== 0 || data.currency !== "CNY") throw Error("报价与入住日期、人数或币种不符，请重试")
   const freshness = fields(data.freshness), at = label(freshness.quoted_at)
-  if (!Number.isFinite(Date.parse(at)) || !["live", "cache"].includes(label(freshness.source))) {
+  if (!Number.isFinite(Date.parse(at)) || Date.now() - Date.parse(at) >= 1800000 ||
+      Date.parse(at) > Date.now() + 60000 || !["live", "cache"].includes(label(freshness.source))) {
     throw Error("无法核实酒店报价的更新时间，请稍后重试")
   }
   if (!Array.isArray(data.results) || typeof data.partial !== "boolean") throw Error("酒店平台未返回有效报价")

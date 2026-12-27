@@ -4,23 +4,23 @@ import {X,ChevronDown,Heart,CalendarDays,BedDouble} from 'lucide-react'
 import {photo,place,flags} from '@/lib/events'
 import {type Festival, type Query, type Profile,type Quote,shift,today} from '@/lib/radar'
 export type Actions={
- profile:Profile,like:(id:string)=>void,details:(f:Festival)=>void,hotels:(f:Festival,q?:Query)=>void,
- mutate:(body:object,success:string)=>Promise<boolean>,sync:()=>Promise<void>,notify:(text:string)=>void
+ remember:(q:Query,quote:Quote)=>void,profile:Profile,like:(id:string)=>void,details:(f:Festival)=>void,hotels:(f:Festival,q?:Query,watchId?:string)=>void,
+ mutate:(body:object,success:string,onError?:(message:string)=>void)=>Promise<boolean>,sync:()=>Promise<void>,notify:(text:string)=>void
 }
 export async function api<T>(data?:object,url='/api/radar'):Promise<T>{
  const r=await fetch(url,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{cache:'no-store'})
  if(!r.ok){const err=await r.json().catch(()=>({})) as {message?:string};throw Error(err.message||'暂时无法连接，请稍后重试')}
  return r.json()
 }
-// The scheduled and interactive searches share a lock. Reuse the winning request.
-export async function queryHotels(q:Query,live:()=>boolean,force=false){
- type Result={quote:Quote|null,error:string|null,link?:string}
- let result=await api<Result>({action:'search',q,force})
- for(let retry=0;retry<10&&live()&&result.error?.includes('正在查询');retry++){
-  await new Promise(resolve=>setTimeout(resolve,2700))
-  if(!live())break
-  result=await api<Result>({action:'search',q})
- }
+// Concurrent foreground searches share only their in-flight promise.
+type Result={quote:Quote|null,error:string|null,link?:string}
+const pending=new Map<string,Promise<Result>>()
+export function queryHotels(q:Query){
+ const key=JSON.stringify(q)
+ const active=pending.get(key)
+ if(active)return active
+ const result=api<Result>({action:'search',q}).finally(()=>pending.delete(key))
+ pending.set(key,result)
  return result
 }
 export const money=(n:number)=>'¥'+n.toLocaleString('zh-CN',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})

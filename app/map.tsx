@@ -69,7 +69,7 @@ function World({list,chosen,choose,a,active,close,open,refresh,loading,failed}:{
      {on&&<span className="pulse-rings"/>}
      <span className="pin-core">{on?<AudioLines size={22}/>:count>1?count:<span/>}</span>
       {on&&count>1&&<span className="cluster-count">{count}</span>}
-     <span className="city-pin">{city(f)}{rate&&price&&<b>{money(price.min)}</b>}</span>
+     <span className="city-pin">{city(f)}{rate&&price&&<b>{money(price.min)}<small>{price.source}</small></b>}</span>
     </button>
   })}
   <div className="view-mode"><button className={!rate?'on':''} onClick={()=>mode(false)}><MapPin size={16}/>电音分布</button><button className={rate?'on':''} onClick={()=>mode(true)}><BedDouble size={17}/>酒店价格</button></div>
@@ -97,7 +97,7 @@ function Spotlight({f,a,close,loading,failed,refresh}:{f:Festival,a:Actions,clos
    <div className="price-area">
     <div className="spot-bar"><b><BedDouble size={17}/>周边酒店</b><small>5 km 内 · 2 人 1 间</small></div>
     {price?<><div className="spot-data"><div><strong>{money(price.min)}</strong><small> / 晚起</small></div><span>{price.count} 条报价</span></div>
-    <div className="spot-caption">{stamp(price.at)} · {price.partial?'部分渠道报价':'渠道报价'} · 仅供参考</div></>:left<=0?<small>请选择明天及以后的入住日期</small>:loading?<div className="checking"><LoaderCircle size={17} className="spin"/>正在核对演出期间的房价</div>:<button className="text-button" onClick={refresh}><RotateCcw size={15}/>{failed?'暂无可用报价，重试':'查询演出期间房价'}</button>}
+    <div className="spot-caption">{price.source} · {stamp(price.at)} · {price.partial?'部分报价':'参考价'}</div></>:left<=0?<small>请选择明天及以后的入住日期</small>:loading?<div className="checking"><LoaderCircle size={17} className="spin"/>正在核对演出期间的房价</div>:<button className="text-button" onClick={refresh}><RotateCcw size={15}/>{failed?'暂无可用报价，重试':'查询演出期间房价'}</button>}
    </div>
    <div className="spot-buttons"><button className="primary" onClick={()=>a.hotels(f)}><BedDouble size={18}/>查看酒店与监控</button><button className="outline" onClick={()=>a.details(f)}>活动详情</button></div>
   </div>
@@ -120,12 +120,12 @@ export function Explorer({a,date,list,info}:{a:Actions,date:string,list:Festival
  useEffect(()=>{
    let live=true,handle:ReturnType<typeof setTimeout>
    wait(false);fail(false)
-   if(!chosen||chosen.start<=date||!card||prices[chosen.id]&&!attempt)return
+   if(!chosen||chosen.start<=date||!card||document.hidden||prices[chosen.id]&&!attempt)return
    wait(true)
    const request=async()=>{
     try{
-     const r=await queryHotels(defaultQuery(chosen),()=>live)
-     if(live)await a.sync()
+     const r=await queryHotels(defaultQuery(chosen))
+     if(live&&r.quote)a.remember(defaultQuery(chosen),r.quote)
      if(live)fail(!!r.error||!r.quote?.hotels.length)
     }catch{if(live)fail(true)}finally{if(live)wait(false)}
    }
@@ -152,7 +152,7 @@ export function Explorer({a,date,list,info}:{a:Actions,date:string,list:Festival
        <span className="rail-place"><MapPin size={14}/>{place(f)}</span>
        <span><CalendarDays size={14}/>{span(f)}</span></div>
      </button>
-     <div className="row-stay"><button onClick={()=>a.hotels(f)}><BedDouble size={15}/>{prices[f.id]?<><b>{money(prices[f.id].min)}</b><span>/ 晚起</span></>:<span>{f.start>date?'查询周边房价':'附近酒店'}</span>}</button></div>
+     <div className="row-stay"><button onClick={()=>a.hotels(f)}><BedDouble size={15}/>{prices[f.id]?<><b>{money(prices[f.id].min)}</b><span>/ 晚起 · {prices[f.id].source}</span></>:<span>{f.start>date?'查询周边房价':'附近酒店'}</span>}</button></div>
      <Like a={a} f={f}/>
     </article>)}
     {!filtered.length&&<div className="empty"><MapPin/><h3>{fav?'没有符合条件的收藏':'没有符合条件的活动'}</h3><button className="outline" onClick={clear}>清除筛选</button></div>}

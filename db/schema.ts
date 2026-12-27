@@ -18,3 +18,13 @@ export const quotes = sqliteTable("market",{
  min:real().notNull(), median:real().notNull(), count:integer().notNull(),
  partial:integer().notNull(), channels:text().notNull()
 },table=>[index("market_by_date").on(table.key,table.at)])
+
+export const plans=sqliteTable('plans',{
+ id:text().primaryKey(),settings:text().notNull(),last:text(),checked:integer().notNull().default(0),
+ problem:text(),lockUntil:integer().notNull().default(0)
+})
+export const inbox=sqliteTable('inbox',{
+ id:text().primaryKey(),watchId:text().notNull(),kind:text().notNull(),message:text().notNull(),
+ created:integer().notNull(),seen:integer().notNull().default(0),sent:integer().notNull().default(0)
+},t=>[index('by_created').on(t.created)])
+export const runs=sqliteTable('runs',{id:text().primaryKey(),finished:integer().notNull(),failed:integer().notNull(),attempts:integer().notNull()})

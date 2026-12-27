@@ -181,7 +181,7 @@ function MapView({f,hotels,radius,select}: Props) {
           <select aria-label="查看地图上所有酒店报价" value="" onChange={e=>{if (e.target.value) select(e.target.value)}}>
             <option value="" disabled>选择酒店查看报价</option>
             {located.map(h=><option value={h.id} key={h.id}>
-              ¥{h.nightly.toFixed(2)} · {h.name} · {h.advertiser || h.source || "OBO"}
+              ¥{h.nightly.toFixed(2)} · {h.name} · {h.source === "OBO" ? "OBO Travel" : h.advertiser || h.source}
             </option>)}
           </select>
         </div>}

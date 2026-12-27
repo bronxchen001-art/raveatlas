@@ -101,12 +101,12 @@ function StayEstimate({f,watches,a}:{f:Festival,watches:Watch[],a:Actions}) {
   const total = w ? w.current?.total : quote && quote.count>0 ? quote.min*nights(q) : undefined
   const hasPrice = !!total && total>0 && Number.isFinite(total) && !!at && Number.isFinite(Date.parse(at))
   const outdated = hasPrice && (w?.error || q.checkIn<=today() || Date.now()-Date.parse(at!)>12*3600000)
-  const context = w ? w.name : `场馆 ${q.radius} km 内${hasPrice?" · "+quote?.count+" 家酒店":""}`
+  const context = w ? w.name : `场馆 ${q.radius} km 内${hasPrice?" · "+quote?.count+" 条报价":""}`
   return <div className="jr-estimate">
     {watches.length>1 ? <PillSelect label={f.name+" 住宿监控"} value={w.id} onChange={select}>
       {watches.map(item=><option key={item.id} value={item.id}>{item.name} · {short(item.q.checkIn)}–{short(item.q.checkOut)} · {item.q.adults} 人 · {item.q.radius} km{item.q.refundable?" · 免费取消":""}{item.q.score?" · "+item.q.score+" 分以上":""}</option>)}
     </PillSelect> : <small>{context}</small>}
-    <div className="jr-amount">{hasPrice ? <><strong>{money(total)}</strong>{outdated?"上次报价":w?"监控总价":"起 · 住宿估算"}</> : "暂无住宿报价"}</div>
+    <div className="jr-amount">{hasPrice ? <><strong>{money(total)}</strong>{outdated?"上次报价":w?w.automatic?"监控总价":"个人记录":"起 · "+quote?.source}</> : "暂无住宿报价"}</div>
     <small>{short(q.checkIn)} – {short(q.checkOut)} · {nights(q)} 晚 · {q.adults} 人 1 间</small>
     {hasPrice && <small>{stamp(at!)} 北京时间{(w ? w.partial : quote?.partial)?" · 部分报价":""}</small>}
     <button className="small-stay" onClick={()=>a.hotels(f,q)}><BedDouble size={17}/>查看周边酒店</button>
